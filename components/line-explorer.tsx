@@ -38,7 +38,6 @@ export function LineExplorer() {
         <span className="font-mono text-xs text-steel-400">0{k + 1}</span>
         <span className="block font-display text-xl mt-1 lg:mt-0 lg:inline lg:ml-3">{x.name}</span>
         <span className="hidden lg:block text-sm text-steel-400 mt-0.5 lg:ml-8">{x.kind}</span>
-        <span aria-hidden className="hidden lg:block mt-3 h-px bg-white/10 overflow-hidden"><span className={`block h-full bg-ember origin-left transition-transform duration-500 ${k <= i ? "scale-x-100" : "scale-x-0"}`} /></span>
       </button>)}
     </div>
     <div role="tabpanel" key={l.id} className="lg:col-span-8 panel p-8 md:p-10 lg:p-8 flex flex-col gap-8 lg:gap-6 animate-[fade_.5s_ease]">
