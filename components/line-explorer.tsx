@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { finishOnce } from "./motion";
 import { lines } from "@/lib/content";
 
 const MAX = { thickness: 4.5, width: 2500, length: 4500 };
@@ -15,16 +16,19 @@ function Bar({ label, unit, range, max, d }: { label: string; unit: string; rang
 // Tabs for the four processing lines, with their published size ranges drawn as bars on one shared scale.
 export function LineExplorer() {
   const [i, setI] = useState(0); const l = lines[i];
-  const root = useRef<HTMLDivElement>(null), st = useRef<ScrollTrigger | null>(null);
-  // Big screens: the section stays in place while scrolling steps through lines 1 to 4.
+  const root = useRef<HTMLDivElement>(null), st = useRef<ScrollTrigger | null>(null), done = useRef(false);
+  // Big screens: the section stays in place while scrolling steps through lines 1 to 4, the first time only.
   useEffect(() => {
     const sec = root.current?.closest<HTMLElement>("[data-lines]");
     if (!sec || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
     mm.add("(min-width: 1024px)", () => {
+      if (done.current) return; // already played once: tabs only
       st.current = ScrollTrigger.create({ trigger: sec, start: "top top", end: "+=" + lines.length * 60 + "%", pin: true, refreshPriority: 1,
-        onUpdate: (t) => setI(Math.min(lines.length - 1, Math.floor(t.progress * lines.length))) });
+        onUpdate: (t) => setI(Math.min(lines.length - 1, Math.floor(t.progress * lines.length))),
+        // After line 4 the first time, stop pinning so scrolling back up and down again doesn't replay it.
+        onLeave: (t) => finishOnce(t, () => { done.current = true; st.current = null; setI(lines.length - 1); }) });
       ScrollTrigger.sort(); ScrollTrigger.refresh();
       return () => { st.current = null; };
     });
