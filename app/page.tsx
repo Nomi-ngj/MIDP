@@ -39,11 +39,11 @@ export default function Home() {
 
     <section className="wrap py-section flex flex-col gap-14"><SectionHead kick="Interactive" title="Find the right line in seconds." /><SpecFinder /></section>
 
-    <section className="bg-ink-2 border-y border-white/10 py-section overflow-hidden"><div className="wrap flex flex-col gap-16">
-      <SectionHead kick="How it works" title="From master coil to your line." />
-      <ol className="relative grid gap-10 md:grid-cols-5">
-        <span aria-hidden data-strip className="hidden md:block absolute top-6 left-0 right-0 h-px origin-left bg-gradient-to-r from-ember via-steel-300 to-transparent" />
-        {process.map((p, i) => <li key={p.step} data-reveal data-delay={i * 0.1} className="relative flex flex-col gap-4"><span className="relative z-10 grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-ink font-mono text-sm">0{i + 1}</span><h3 className="h3">{p.step}</h3><p className="text-steel-400">{p.body}</p></li>)}
+    <section data-process className="bg-ink-2 border-y border-white/10 py-section overflow-hidden lg:min-h-screen lg:flex lg:items-center"><div className="wrap w-full flex flex-col gap-16">
+      <div className="flex items-end justify-between gap-6"><SectionHead kick="How it works" title="From master coil to your line." /><span aria-hidden className="hidden lg:block font-mono text-5xl text-steel-500 tabular-nums"><span data-process-num className="text-white">01</span> / 0{process.length}</span></div>
+      <ol className="relative grid gap-10 lg:grid-cols-5 pl-16 lg:pl-0">
+        <span aria-hidden className="absolute left-6 top-6 bottom-6 w-px lg:left-0 lg:right-0 lg:bottom-auto lg:w-auto lg:h-px bg-white/10"><span data-process-bar className="block h-full w-full origin-top lg:origin-left scale-y-0 lg:scale-y-100 lg:scale-x-0 bg-gradient-to-b lg:bg-gradient-to-r from-ember via-ember-soft to-white" /></span>
+        {process.map((p, i) => <li key={p.step} data-process-step className="group relative flex flex-col gap-4 opacity-40 transition-opacity duration-500 [&.is-on]:opacity-100"><span className="absolute -left-16 lg:static z-10 grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-ink font-mono text-sm transition-all duration-500 group-[.is-on]:border-ember group-[.is-on]:bg-ember group-[.is-on]:text-white group-[.is-on]:shadow-[0_0_30px_rgba(228,87,46,.6)]">0{i + 1}</span><h3 className="h3">{p.step}</h3><p className="text-steel-400">{p.body}</p></li>)}
       </ol>
     </div></section>
 
