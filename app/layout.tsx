@@ -6,6 +6,7 @@ import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Motion } from "@/components/motion";
+import { themeInit } from "@/components/theme-toggle";
 import { company } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return <html lang="en" suppressHydrationWarning>
+    <head><script dangerouslySetInnerHTML={{ __html: themeInit }} /></head>
     <body suppressHydrationWarning><Header /><Motion /><main id="main">{children}</main><Footer /></body>
   </html>;
 }

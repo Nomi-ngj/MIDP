@@ -14,14 +14,14 @@ export function ContactForm() {
     window.location.href = `mailto:${contact.sales}?subject=${encodeURIComponent(`Quote request – ${f.company || f.name}`)}&body=${encodeURIComponent(body)}`;
   };
   return <form onSubmit={submit} className="panel p-8 md:p-10 grid gap-5 md:grid-cols-2">
-    <label className="flex flex-col gap-2 text-sm text-steel-300">Full name<input required className="field" value={f.name} onChange={set("name")} autoComplete="name" /></label>
-    <label className="flex flex-col gap-2 text-sm text-steel-300">Company<input className="field" value={f.company} onChange={set("company")} autoComplete="organization" /></label>
-    <label className="flex flex-col gap-2 text-sm text-steel-300">Email<input required type="email" className="field" value={f.email} onChange={set("email")} autoComplete="email" /></label>
-    <label className="flex flex-col gap-2 text-sm text-steel-300">Phone<input type="tel" className="field" value={f.phone} onChange={set("phone")} autoComplete="tel" /></label>
-    <label className="flex flex-col gap-2 text-sm text-steel-300">Service<select className="field" value={f.service} onChange={set("service")}>{lines.map((l) => <option key={l.id} className="bg-ink">{l.name}</option>)}<option className="bg-ink">Not sure yet</option></select></label>
-    <label className="flex flex-col gap-2 text-sm text-steel-300">Size (T × W × L, mm)<input className="field font-mono" placeholder="1.0 × 600 × 1200" value={f.spec} onChange={set("spec")} /></label>
-    <label className="flex flex-col gap-2 text-sm text-steel-300 md:col-span-2">Monthly volume (tons)<input className="field" placeholder="e.g. 50" value={f.tonnage} onChange={set("tonnage")} /></label>
-    <label className="flex flex-col gap-2 text-sm text-steel-300 md:col-span-2">Message<textarea rows={5} className="field" value={f.message} onChange={set("message")} placeholder="Grade, coating, tolerances, delivery schedule…" /></label>
-    <div className="md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4"><p className="text-xs text-steel-500">Opens your email app, addressed to {contact.sales}.</p><button className="btn">Send request <Send size={16} /></button></div>
+    <label className="flex flex-col gap-2 text-sm text-muted">Full name<input required className="field" value={f.name} onChange={set("name")} autoComplete="name" /></label>
+    <label className="flex flex-col gap-2 text-sm text-muted">Company<input className="field" value={f.company} onChange={set("company")} autoComplete="organization" /></label>
+    <label className="flex flex-col gap-2 text-sm text-muted">Email<input required type="email" className="field" value={f.email} onChange={set("email")} autoComplete="email" /></label>
+    <label className="flex flex-col gap-2 text-sm text-muted">Phone<input type="tel" className="field" value={f.phone} onChange={set("phone")} autoComplete="tel" /></label>
+    <label className="flex flex-col gap-2 text-sm text-muted">Service<select className="field" value={f.service} onChange={set("service")}>{lines.map((l) => <option key={l.id} className="bg-surface">{l.name}</option>)}<option className="bg-surface">Not sure yet</option></select></label>
+    <label className="flex flex-col gap-2 text-sm text-muted">Size (T × W × L, mm)<input className="field font-mono" placeholder="1.0 × 600 × 1200" value={f.spec} onChange={set("spec")} /></label>
+    <label className="flex flex-col gap-2 text-sm text-muted md:col-span-2">Monthly volume (tons)<input className="field" placeholder="e.g. 50" value={f.tonnage} onChange={set("tonnage")} /></label>
+    <label className="flex flex-col gap-2 text-sm text-muted md:col-span-2">Message<textarea rows={5} className="field" value={f.message} onChange={set("message")} placeholder="Grade, coating, tolerances, delivery schedule…" /></label>
+    <div className="md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4"><p className="text-xs text-muted/70">Opens your email app, addressed to {contact.sales}.</p><button className="btn">Send request <Send size={16} /></button></div>
   </form>;
 }
