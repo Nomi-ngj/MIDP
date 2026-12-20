@@ -35,7 +35,7 @@ export function Motion() {
         gsap.matchMedia().add({ desk: "(min-width: 1024px)", mob: "(max-width: 1023px)" }, (c) => {
           const desk = c.conditions?.desk;
           gsap.fromTo(bar, desk ? { scaleX: 0, scaleY: 1 } : { scaleY: 0, scaleX: 1 }, { scaleX: 1, scaleY: 1, ease: "none",
-            scrollTrigger: desk ? { trigger: sec, start: "top top", end: "+=" + steps.length * 70 + "%", pin: true, scrub: 0.6, onUpdate: (st) => light(st.progress) }
+            scrollTrigger: desk ? { trigger: sec, start: "top top", end: "+=" + steps.length * 40 + "%", pin: true, scrub: 0.3, onUpdate: (st) => light(st.progress) }
               : { trigger: sec.querySelector("ol"), start: "top 70%", end: "bottom 60%", scrub: 0.6, onUpdate: (st) => light(st.progress) } });
         });
       });
