@@ -32,7 +32,7 @@ export default function Home() {
         <dd className="font-display text-5xl md:text-6xl font-medium tracking-tight whitespace-nowrap"><span data-count={s.value}>{s.value > 2100 ? s.value.toLocaleString("en-US") : s.value}</span><span className="text-ember text-3xl md:text-4xl">{s.suffix}</span></dd><dt className="mt-3 text-sm text-steel-400">{s.label}</dt></div>)}</dl>
     </section>
 
-    <section id="lines" className="bg-ink-2 border-y border-white/10 py-section"><div className="wrap flex flex-col gap-14">
+    <section id="lines" data-lines className="bg-ink-2 border-y border-white/10 py-section lg:py-0 lg:pt-24 lg:pb-8 lg:h-screen lg:flex lg:items-center"><div className="wrap w-full flex flex-col gap-14 lg:gap-8">
       <SectionHead kick="Processing lines" title="Four lines. Every cut, to spec." text="From thin 0.3 mm sheet to 4.5 mm heavy gauge, our lines turn master coils into the exact strips, sheets and blanks your production needs." />
       <LineExplorer />
     </div></section>

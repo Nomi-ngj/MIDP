@@ -37,3 +37,5 @@ body { @apply bg-ink text-steel-100 font-body antialiased; }
 /* Reduced motion: show the process steps and line fully, with no scroll effect. */
 .reduced [data-process-step] { opacity: 1; }
 .reduced [data-process-bar] { transform: none; }
+/* Short desktop screens: drop the intro line so the pinned "Four lines" section fits on screen. */
+@media (min-width: 1024px) and (max-height: 860px) { [data-lines] .lead:not([role=tabpanel] .lead) { display: none; } }
