@@ -21,9 +21,12 @@
   --on-accent: 255 255 255; /* text on accent           #FFFFFF */
   --success: 19 122 91;     /* "fits" in spec finder    #137A5B */
   --warning: 178 94 20;     /* "no fit" in spec finder  #B25E14 */
-  --metal-hi: 233 239 237;  /* steel coil highlight     #E9EFED */
-  --metal-mid: 157 176 170; /* steel coil mid tone      #9DB0AA */
-  --metal-lo: 85 104 95;    /* steel coil shadow        #55685F */
+  --metal-hi: 247 250 249;  /* steel coil highlight     #F7FAF9 */
+  --metal-mid: 169 186 181; /* steel coil mid tone      #A9BAB5 */
+  --metal-lo: 63 79 74;     /* steel coil shadow        #3F4F4A */
+  --shadow: 12 26 23;       /* drop shadows             #0C1A17 */
+  --sheen: 0.9;             /* strength of the metal reflection on the coil */
+  --glow: 0.12;             /* strength of the accent glow behind the coil */
   --f-body: 'Inter Variable', system-ui, sans-serif;
   --f-display: 'Space Grotesk Variable', system-ui, sans-serif;
   --f-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
@@ -44,6 +47,9 @@
   --metal-hi: 221 230 227;  /* #DDE6E3 */
   --metal-mid: 143 163 157; /* #8FA39D */
   --metal-lo: 58 74 70;     /* #3A4A46 */
+  --shadow: 0 0 0;          /* #000000 */
+  --sheen: 0.45;
+  --glow: 0.25;
 }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
