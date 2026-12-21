@@ -1,13 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { Check, Globe } from "lucide-react";
 import { localeNames, locales, type Locale } from "@/lib/i18n";
 import { useI18n } from "./i18n";
 
 // Switches language and stays on the same page. The choice is remembered (cookie) for the next visit.
 export function LanguageSwitcher({ className = "" }: { className?: string }) {
-  const { lang, t } = useI18n(), path = usePathname(), router = useRouter();
+  const { lang, t } = useI18n(), path = usePathname();
   const [open, setOpen] = useState(false), box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
@@ -19,7 +19,9 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
     setOpen(false);
     if (l === lang) return;
     document.cookie = `lang=${l}; path=/; max-age=31536000; samesite=lax`;
-    router.push(path.replace(new RegExp(`^/${lang}(?=/|$)`), `/${l}`) + window.location.hash);
+    // A full page load, not a client-side route change: the whole document (lang, dir, fonts) changes,
+    // and it keeps the theme script in <head> running only on real page loads.
+    window.location.assign(path.replace(new RegExp(`^/${lang}(?=/|$)`), `/${l}`) + window.location.search + window.location.hash);
   };
   return <div ref={box} className={`relative ${className}`}>
     <button type="button" onClick={() => setOpen(!open)} aria-haspopup="menu" aria-expanded={open} aria-label={t.ui.language}
