@@ -39,9 +39,7 @@ No component contains a color code of its own.
 | `--accent2` | Second highlight, gradients | `#6E8A82` | `#B8C7C2` |
 | `--on-accent` | Text on accent buttons | `#FFFFFF` | `#04140F` |
 | `--success` / `--warning` | Spec finder "fits" / "no fit" | `#137A5B` / `#B25E14` | `#2FBF8F` / `#F0A05A` |
-| `--metal-hi` / `--metal-mid` / `--metal-lo` | Steel coil and logo | `#F7FAF9` / `#A9BAB5` / `#3F4F4A` | `#DDE6E3` / `#8FA39D` / `#3A4A46` |
-| `--shadow` | Drop shadows | `#0C1A17` | `#000000` |
-| `--sheen` / `--glow` | Strength (0–1) of the coil's metal reflection / accent glow | `0.9` / `0.12` | `0.45` / `0.25` |
+| `--metal-hi` / `--metal-mid` / `--metal-lo` | Steel coil and logo | `#E9EFED` / `#9DB0AA` / `#55685F` | `#DDE6E3` / `#8FA39D` / `#3A4A46` |
 
 Tokens are stored as `R G B` (e.g. `--accent: 19 122 91;`) so Tailwind can add opacity.
 [`tailwind.config.ts`](tailwind.config.ts) turns each token into a Tailwind color with the same name, so
