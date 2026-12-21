@@ -1,11 +1,11 @@
 // The hero visual: a steel coil drawn in SVG, slowly turning, with a strip unrolling from it.
 // All colors come from the design tokens (metal-*, accent, bg), so it follows the theme.
 const v = (t: string, a = 1) => ({ stopColor: `rgb(var(--${t}))`, stopOpacity: a });
-export function Coil() {
+export function Coil({ label }: { label: string }) {
   const rings = Array.from({ length: 22 }, (_, i) => 60 + i * 9);
   return <div className="relative aspect-square w-full max-w-[640px]">
     <div className="absolute inset-[12%] rounded-full bg-accent/25 blur-[90px]" />
-    <svg viewBox="0 0 520 520" className="relative w-full h-full" aria-label="Illustration of a steel coil">
+    <svg viewBox="0 0 520 520" className="relative w-full h-full" aria-label={label}>
       <defs>
         <radialGradient id="face" cx="50%" cy="50%" r="50%"><stop offset="0.2" style={v("bg")} /><stop offset="0.35" style={v("metal-lo")} /><stop offset="0.7" style={v("metal-mid")} /><stop offset="0.85" style={v("metal-lo")} /><stop offset="1" style={v("metal-hi")} /></radialGradient>
         <linearGradient id="strip" x1="0" x2="1"><stop offset="0" style={v("metal-mid")} /><stop offset=".5" style={v("metal-hi")} /><stop offset="1" style={v("metal-lo", 0)} /></linearGradient>
